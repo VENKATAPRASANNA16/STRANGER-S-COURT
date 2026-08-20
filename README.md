@@ -341,39 +341,37 @@ Eye tracking is performed using standard webcam estimation and should not be con
 
 ## 🏰 Main Menu
 
-"Screenshots\Screenshot 2026-08-20 103230.png"`
+![Main Menu](Screenshots/Screenshot%202026-08-20%20103230.png)
 
 ---
 
 ## 🎯 Gaze Calibration
 
-"Screenshots\Screenshot 2026-08-20 103714.png"
+![Gaze Calibration](Screenshots/Screenshot%202026-08-20%20103714.png)
 
 ---
 
 ## 👑 Character Selection
 
-"Screenshots\Screenshot 2026-08-20 103628.png"
+![Character Selection](Screenshots/Screenshot%202026-08-20%20103628.png)
 
 ---
 
 ## ⚖️ Court Gameplay
 
-"Screenshots\Screenshot 2026-08-20 103538.png"
+![Court Gameplay](Screenshots/Screenshot%202026-08-20%20103538.png)
 
 ---
 
 ## 👻 Ghost Interaction
 
-"Screenshots\Screenshot 2026-08-20 103948.png"
+![Ghost Interaction](Screenshots/Screenshot%202026-08-20%20103948.png)
 
 ---
 
 ## ☠️ Banished Ending
 
-"Screenshots\Screenshot 2026-08-20 103934.png"
-
----
+![Banished Ending](Screenshots/Screenshot%202026-08-20%20103934.png)
 
 # 📄 License
 
