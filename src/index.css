@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 43% 4%;
+    --foreground: 240 20% 97%;
+    --card: 240 35% 8%;
+    --card-foreground: 240 20% 97%;
+    --popover: 240 35% 8%;
+    --popover-foreground: 240 20% 97%;
+    --primary: 0 63% 44%;
+    --primary-foreground: 240 20% 97%;
+    --secondary: 240 30% 12%;
+    --secondary-foreground: 240 20% 97%;
+    --muted: 240 25% 15%;
+    --muted-foreground: 240 15% 55%;
+    --accent: 180 100% 39%;
+    --accent-foreground: 240 43% 4%;
+    --destructive: 0 63% 44%;
+    --destructive-foreground: 240 20% 97%;
+    --border: 240 20% 18%;
+    --input: 240 30% 12%;
+    --ring: 180 100% 39%;
+    --radius: 0.4rem;
+
+    /* Game-specific tokens */
+    --game-bg: #080812;
+    --game-crimson: #C0392B;
+    --game-cyan: #00C8C8;
+    --game-text: #EEECff;
+    --game-muted: #7070A0;
+    --game-panel: #111128;
+    --game-panel-border: #1e1e40;
+    --game-glow-calm: #00aa44;
+    --game-glow-hostile: #C0392B;
+    --game-glow-suspicious: #8800cc;
+    --game-oracle: #6600aa;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-color: var(--game-bg);
+    color: var(--game-text);
+    font-family: 'Lato', sans-serif;
+    overflow: hidden;
+  }
+}
+
+/* Typography */
+.font-title {
+  font-family: 'Cinzel', serif;
+}
+.font-serif-game {
+  font-family: 'IM Fell English', serif;
+}
+.font-mono-game {
+  font-family: 'Share Tech Mono', monospace;
+}
+.font-dialogue {
+  font-family: 'Lato', sans-serif;
+}
+
+/* Candle flicker animation */
+@keyframes flicker {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  5% { opacity: 0.85; filter: brightness(0.9); }
+  10% { opacity: 1; filter: brightness(1.05); }
+  25% { opacity: 0.92; filter: brightness(0.95); }
+  40% { opacity: 1; filter: brightness(1.1); }
+  55% { opacity: 0.88; filter: brightness(0.88); }
+  70% { opacity: 0.97; filter: brightness(1); }
+  80% { opacity: 0.85; filter: brightness(0.92); }
+  90% { opacity: 0.97; filter: brightness(1.03); }
+}
+
+.candle-flicker {
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker-slow {
+  0%, 100% { opacity: 0.9; }
+  33% { opacity: 0.75; }
+  66% { opacity: 0.95; }
+}
+
+.candle-flicker-slow {
+  animation: flicker-slow 4s infinite;
+}
+
+/* Portrait glow animations */
+@keyframes glow-calm {
+  0%, 100% { box-shadow: 0 0 15px 3px rgba(0, 170, 68, 0.4), inset 0 0 20px rgba(0,0,0,0.5); }
+  50% { box-shadow: 0 0 25px 6px rgba(0, 170, 68, 0.6), inset 0 0 20px rgba(0,0,0,0.5); }
+}
+@keyframes glow-hostile {
+  0%, 100% { box-shadow: 0 0 15px 3px rgba(192, 57, 43, 0.5), inset 0 0 20px rgba(0,0,0,0.5); }
+  50% { box-shadow: 0 0 30px 8px rgba(192, 57, 43, 0.8), inset 0 0 20px rgba(0,0,0,0.5); }
+}
+@keyframes glow-suspicious {
+  0%, 100% { box-shadow: 0 0 15px 3px rgba(136, 0, 204, 0.4), inset 0 0 20px rgba(0,0,0,0.5); }
+  50% { box-shadow: 0 0 25px 6px rgba(136, 0, 204, 0.7), inset 0 0 20px rgba(0,0,0,0.5); }
+}
+
+.npc-glow-calm { animation: glow-calm 3s ease-in-out infinite; }
+.npc-glow-hostile { animation: glow-hostile 1.5s ease-in-out infinite; }
+.npc-glow-suspicious { animation: glow-suspicious 2s ease-in-out infinite; }
+
+/* Death meter pulse */
+@keyframes death-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.death-pulse {
+  animation: death-pulse 0.8s ease-in-out infinite;
+}
+
+/* Oracle glow border */
+@keyframes oracle-border {
+  0%, 100% { box-shadow: 0 0 10px 2px rgba(102, 0, 170, 0.5), inset 0 0 30px rgba(102,0,170,0.05); }
+  50% { box-shadow: 0 0 20px 5px rgba(102, 0, 170, 0.8), inset 0 0 30px rgba(102,0,170,0.1); }
+}
+.oracle-border {
+  animation: oracle-border 2.5s ease-in-out infinite;
+  border: 1px solid #6600aa;
+}
+
+/* Scanline overlay */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Vignette */
+.vignette::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Slide-in from left */
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.slide-in-left {
+  animation: slide-in-left 0.3s ease-out forwards;
+}
+
+/* Slide-out to left */
+@keyframes slide-out-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+.slide-out-left {
+  animation: slide-out-left 0.3s ease-in forwards;
+}
+
+/* Typewriter */
+@keyframes typewriter {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Verdict bar */
+@keyframes verdict-fill {
+  from { width: 0%; }
+  to { width: var(--verdict-width); }
+}
+.verdict-bar {
+  animation: verdict-fill 3s ease-in-out forwards;
+}
+
+/* Button styles */
+.btn-game {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--game-cyan);
+  color: var(--game-cyan);
+  background: transparent;
+  padding: 12px 32px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-game:hover {
+  background: rgba(0, 200, 200, 0.1);
+  box-shadow: 0 0 20px rgba(0, 200, 200, 0.3);
+}
+.btn-game-crimson {
+  border-color: var(--game-crimson);
+  color: var(--game-crimson);
+}
+.btn-game-crimson:hover {
+  background: rgba(192, 57, 43, 0.1);
+  box-shadow: 0 0 20px rgba(192, 57, 43, 0.3);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #080812; }
+::-webkit-scrollbar-thumb { background: #2a2a60; border-radius: 2px; }
+
+/* NPC portrait base */
+.npc-portrait {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+/* Mouse mode indicator */
+.mouse-mode-badge {
+  position: fixed;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(17, 17, 40, 0.9);
+  border: 1px solid var(--game-muted);
+  color: var(--game-muted);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  padding: 4px 12px;
+  z-index: 1000;
+}
+
+/* WebGazer container — kept tiny and out of the way so we can steal the stream */
+#webgazerVideoContainer {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: fixed !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+#webgazerFaceOverlay, #webgazerFaceFeedbackBox {
+  display: none !important;
+}
